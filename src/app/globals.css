@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-hover: #1f1f23;
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --muted: #71717a;
+  --border: #27272a;
+  --success: #22c55e;
+  --warning: #eab308;
+  --destructive: #ef4444;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Selection */
+::selection {
+  background: rgba(124, 58, 237, 0.3);
+}
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Inputs */
+input, textarea {
+  font-size: 16px; /* Prevent iOS zoom */
+}
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.25);
+}
+
+/* ── Add Page: Ambient Network Animation ── */
+.add-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.add-bg .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.08;
+  will-change: transform;
+}
+.add-bg .orb-1 {
+  width: 320px; height: 320px;
+  background: var(--accent);
+  top: -80px; left: -60px;
+  animation: orb-drift-1 20s ease-in-out infinite;
+}
+.add-bg .orb-2 {
+  width: 260px; height: 260px;
+  background: #6366f1;
+  bottom: -60px; right: -40px;
+  animation: orb-drift-2 24s ease-in-out infinite;
+}
+.add-bg .orb-3 {
+  width: 200px; height: 200px;
+  background: #06b6d4;
+  top: 40%; left: 50%;
+  animation: orb-drift-3 18s ease-in-out infinite;
+}
+
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, 60px) scale(1.1); }
+  66% { transform: translate(-20px, 30px) scale(0.95); }
+}
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-50px, -40px) scale(1.08); }
+  66% { transform: translate(30px, -20px) scale(0.92); }
+}
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.06; }
+  50% { transform: translate(-45%, -55%) scale(1.15); opacity: 0.1; }
+}
+
+/* Floating nodes */
+.add-bg .node {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  opacity: 0;
+  animation: node-float linear infinite;
+}
+@keyframes node-float {
+  0% { opacity: 0; transform: translateY(0); }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-100vh); }
+}
+
+/* State modifiers */
+.add-bg[data-state="recording"] .orb { opacity: 0.12; }
+.add-bg[data-state="recording"] .orb-1 { animation-duration: 8s; }
+.add-bg[data-state="recording"] .orb-2 { animation-duration: 10s; }
+.add-bg[data-state="analyzing"] .orb {
+  opacity: 0.15;
+  filter: blur(60px);
+  animation-duration: 4s !important;
+}
+
+/* Mic button glow */
+.mic-glow {
+  box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4);
+  animation: mic-pulse 2.5s ease-in-out infinite;
+}
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+  50% { box-shadow: 0 0 30px 8px rgba(124, 58, 237, 0.15); }
+}
+
+/* Fade transition for state changes */
+.add-state-enter {
+  animation: state-fade-in 0.35s ease-out both;
+}
+@keyframes state-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(24, 24, 27, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Grid overlay */
+.add-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 100%);
+}
